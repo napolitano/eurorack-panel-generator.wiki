@@ -2,6 +2,7 @@
 
 - [Home](Home)
 - [Getting Started](Getting-Started)
+- [Examples and Usage Patterns](Examples-and-Usage-Patterns)
 - [CLI Reference](CLI-Reference)
 - [Core Concepts](Core-Concepts)
 - [YAML Reference](YAML-Reference)
