@@ -50,7 +50,7 @@ Static panel with no matrix and no explicit variants:
 
 ```bash
 panelgen build \
-  --panel examples/quantizer/panel.yaml \
+  --panel examples/FreeModular/Quantizer/panel.yaml \
   --output-dir build/quantizer
 ```
 
@@ -58,9 +58,9 @@ Advanced matrix plus explicit variants:
 
 ```bash
 panelgen build \
-  --panel examples/drift/panel.yaml \
-  --algorithms examples/drift/algorithms.yaml \
-  --variants examples/drift/variants \
+  --panel examples/FreeModular/Drift/panel.yaml \
+  --alternatives examples/FreeModular/Drift/alternatives.yaml \
+  --variants examples/FreeModular/Drift/variants \
   --output-dir build/matrix-example
 ```
 

@@ -16,7 +16,7 @@ If you are new to panelgen, read these in order:
 
 1. [Core Concepts](Core-Concepts) — what is mandatory, what is optional, and how the declarative model works.
 2. [Getting Started](Getting-Started) — create and build a static panel first.
-3. [Examples and Usage Patterns](Examples-and-Usage-Patterns) — static, artwork-heavy, matrix-driven, and multi-variant projects.
+3. [Examples and Usage Patterns](Examples-and-Usage-Patterns) — static, artwork-heavy, alternative-derived, complex, and multi-variant projects.
 4. [Complete YAML Reference](YAML-Reference) — exact schema and field semantics.
 5. [CLI Reference](CLI-Reference) — validation, building, overwrite behavior, and Gerber export.
 
@@ -42,8 +42,8 @@ If you are new to panelgen, read these in order:
 
 The repository intentionally carries examples with different shapes:
 
-- `examples/quantizer/` is a **static panel**. It needs only `panel.yaml` and demonstrates external SVG pictograms, circle artwork, free-standing text, and compact per-label typography.
-- `examples/drift/` is an **advanced matrix fixture**. It demonstrates optional `algorithms.yaml` and explicit output variants across many generated targets.
+- `examples/FreeModular/Quantizer/` is a **static panel**. It needs only `panel.yaml` and demonstrates external SVG pictograms, circle artwork, free-standing text, and compact per-label typography.
+- `examples/FreeModular/Drift/` is an **advanced matrix fixture**. It demonstrates optional `alternatives.yaml` and explicit output variants across many generated targets.
 
 Neither example defines the scope of the generator. They exist to exercise different parts of the same general declarative model.
 

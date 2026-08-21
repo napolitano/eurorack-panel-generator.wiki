@@ -48,7 +48,7 @@ my-module/
 ├── frontpanel/
 │   ├── panel.yaml                  # required
 │   ├── assets/                     # optional SVG/font assets
-│   ├── algorithms.yaml             # optional build matrix
+│   ├── alternatives.yaml             # optional panel alternatives
 │   └── variants/                   # optional output policies
 ├── tools/
 │   └── eurorack-panel-generator/  # optional pinned submodule
@@ -58,7 +58,7 @@ my-module/
 Only `panel.yaml` is mandatory.
 
 - Add `assets/` when the panel references external artwork or project-owned fonts.
-- Add `algorithms.yaml` only when one mechanical design intentionally produces multiple labeled editions.
+- Add `alternatives.yaml` only when one mechanical design intentionally produces multiple labeled editions.
 - Add `variants/` only when the built-in KiCad Standard output is not sufficient.
 
 ## 4. Start from the static Quantizer example
@@ -66,14 +66,14 @@ Only `panel.yaml` is mandatory.
 The Quantizer fixture is the clearest complete example of the normal static workflow:
 
 ```bash
-python panelgen.py validate --panel examples/quantizer/panel.yaml
+python panelgen.py validate --panel examples/FreeModular/Quantizer/panel.yaml
 
 python panelgen.py build \
-  --panel examples/quantizer/panel.yaml \
+  --panel examples/FreeModular/Quantizer/panel.yaml \
   --output-dir build/quantizer
 ```
 
-It requires no identity matrix and no explicit variant directory. It also demonstrates external SVG pictograms, circle artwork, free-standing text, and per-label typography.
+It requires no panel alternatives and no explicit variant directory. It also demonstrates external SVG pictograms, circle artwork, free-standing text, and per-label typography.
 
 The generated tree contains one directly openable KiCad Standard project.
 
@@ -102,7 +102,7 @@ python panelgen.py build \
   --output-dir build/frontpanel
 ```
 
-Without `--variants`, panelgen uses the built-in **KiCad Standard** policy. Without `--algorithms`, exactly one panel is generated.
+Without `--variants`, panelgen uses the built-in **KiCad Standard** policy. Without `--alternatives`, exactly one panel is generated.
 
 ## 6. Add reusable vector artwork when needed
 
@@ -112,7 +112,7 @@ Keep SVG assets beside the panel source:
 frontpanel/
 ├── panel.yaml
 └── assets/
-    ├── logo.svg
+    ├── symbol.svg
     └── mode-icon.svg
 ```
 
@@ -131,15 +131,15 @@ python panelgen.py build \
 
 Typical explicit variants are standard PCB, ENIG PCB, overlay, and metal fabrication. See [Variant Definitions](Variants).
 
-## 8. Add a build matrix only when the product needs one
+## 8. Add a alternative set only when the product needs one
 
-If one mechanical panel design intentionally produces multiple labeled identities, supply `algorithms.yaml`:
+If one mechanical panel design intentionally produces multiple labeled identities, supply `alternatives.yaml`:
 
 ```bash
 python panelgen.py build \
-  --panel examples/drift/panel.yaml \
-  --algorithms examples/drift/algorithms.yaml \
-  --variants examples/drift/variants \
+  --panel examples/FreeModular/Drift/panel.yaml \
+  --alternatives examples/FreeModular/Drift/alternatives.yaml \
+  --variants examples/FreeModular/Drift/variants \
   --output-dir build/matrix-example
 ```
 
@@ -223,7 +223,7 @@ independent manufacturing review
 order
 ```
 
-For a catalog of static, multi-variant, and matrix-driven configurations, see [Examples and Usage Patterns](Examples-and-Usage-Patterns). For embedding panelgen in a module repository, use the [Best-Practice Submodule Integration](https://github.com/napolitano/eurorack-panel-generator/blob/main/integration/README.md) guide.
+For a catalog of static, multi-variant, and alternative-derived configurations, see [Examples and Usage Patterns](Examples-and-Usage-Patterns). For embedding panelgen in a module repository, use the [Best-Practice Submodule Integration](https://github.com/napolitano/eurorack-panel-generator/blob/main/integration/README.md) guide.
 
 <p align="center">
   From Munich with 🖤

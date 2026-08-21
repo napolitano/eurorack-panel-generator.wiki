@@ -5,6 +5,7 @@
 - [Examples and Usage Patterns](Examples-and-Usage-Patterns)
 - [CLI Reference](CLI-Reference)
 - [Core Concepts](Core-Concepts)
+- [Panel Alternatives](Alternatives)
 - [YAML Reference](YAML-Reference)
 - [Variant Definitions](Variants)
 - [Manufacturing Outputs](Manufacturing)
