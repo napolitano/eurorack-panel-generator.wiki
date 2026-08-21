@@ -65,8 +65,7 @@ my-module/
 └── build/
 ```
 
-`panel.yaml` is the mechanical/visual source of truth. `algorithms.yaml` supplies the text matrix.
-Each file in `variants/` maps semantic artwork to a manufacturing/output policy.
+`panel.yaml` is the only mandatory design input. `algorithms.yaml` is optional and supplies a text matrix only for algorithm-specific panels. `variants/` is optional and maps semantic artwork to custom manufacturing/output policies; without it, panelgen uses KiCad Standard.
 
 Read the [YAML Reference](YAML-Reference) before creating a production definition.
 
@@ -89,7 +88,19 @@ and collisions, jack semantics, output backing, connection references and genera
 settings. It prints the resolved font file so host-specific font problems are caught before a full
 variant build starts.
 
-## 5. Generate the Drift example
+## 5. Generate a static panel
+
+For a panel without algorithm-specific identities or custom variants:
+
+```bash
+python panelgen.py build \
+  --panel frontpanel/panel.yaml \
+  --output-dir build/frontpanel
+```
+
+That produces one directly openable KiCad Standard project below `build/frontpanel/kicad/standard/`. No dummy algorithm file and no variant directory are necessary.
+
+## 6. Generate the Drift example
 
 ```bash
 python panelgen.py build \
@@ -113,7 +124,7 @@ A PCB result contains a matching pair:
 
 Open the `.kicad_pro` file directly in KiCad. No original/template KiCad project is required.
 
-## 6. Understand overwrite safety
+## 7. Understand overwrite safety
 
 Panelgen does not overwrite planned outputs by default.
 
@@ -138,7 +149,7 @@ python panelgen.py build \
 `.eurorack-panelgen-managed.json` and removes only paths it previously recorded as its own outputs.
 Unmanaged host files are preserved.
 
-## 7. Inspect generated KiCad provenance
+## 8. Inspect generated KiCad provenance
 
 Each generated board contains a `Cmts.User` (`User.Comments`) block outside the physical panel. It
 starts 5 mm to the right of the panel edge and is top-aligned. It records:
@@ -151,7 +162,7 @@ starts 5 mm to the right of the panel edge and is top-aligned. It records:
 
 These comments are outside `Edge.Cuts`; they are project documentation, not panel artwork.
 
-## 8. Export manufacturing files
+## 9. Export manufacturing files
 
 With KiCad 10.x installed:
 
@@ -194,7 +205,7 @@ Use `--force` only when replacing that exact manufacturing package is intentiona
 For reproducible automation, set `SOURCE_DATE_EPOCH`; panelgen uses it for generation and manufacturing
 timestamps.
 
-## 9. Build your own project
+## 10. Build your own project
 
 Start by copying the YAML examples, not generated CAD:
 
@@ -220,7 +231,7 @@ Then change, in this order:
 Validate after each mechanical edit. Do not use a successful preview as evidence that a physical
 opening is correct.
 
-## 10. Recommended production flow
+## 11. Recommended production flow
 
 ```text
 edit YAML
